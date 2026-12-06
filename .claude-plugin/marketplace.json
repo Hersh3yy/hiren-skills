@@ -1,0 +1,11 @@
+{
+  "name": "hiren-skills",
+  "owner": { "name": "Hiren Budhrani" },
+  "plugins": [
+    {
+      "name": "hiren-skills",
+      "source": "./plugins/hiren-skills",
+      "description": "Explain decks with real diagram standards, a code explainer and a music teacher."
+    }
+  ]
+}

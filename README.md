@@ -6,6 +6,7 @@ Claude Code skills I use every day.
 |---|---|
 | `explain` | Story-shaped decks and diagrams that follow real diagram standards (C4, UML, crow's-foot ERDs). Plain words by default; `--pro` for a dense developer version; `--both` for both. Learns from feedback after every deck. |
 | `motor-city` | Works one ticket end to end: recognizes it (a tracker key, a link, a paste, a plan step), briefs the business side first, plans, tests, builds, writes the PR text. |
+| `clean-code-check` | Checks a change before a commit: every piece where the project's own patterns say, code that reads without its comments, tests that run without the network. Brings a default pattern table; yours goes in `local.md`. |
 | `sidechain-swami` | Ableton Live teacher: an invented sitar master from the old royal courts, wise and openly critical. Comes with small Python helpers for cutting vocals and chops. |
 
 ## Install as a plugin

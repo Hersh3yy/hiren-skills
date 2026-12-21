@@ -26,7 +26,7 @@ Anyone can make a deck in a minute now, and most of those decks look the same. T
 
 ## What to do instead
 
-- **Real material.** Code from the actual repo with its path, a real route name, a real table, a real count ("VAMS has 26 page components"), a real bug. Specific beats general every time.
+- **Real material.** Code from the actual repo with its path, a real route name, a real table, a real count ("the admin app has 26 page components"), a real bug. Specific beats general every time.
 - **Titles are claims.** "The server picks the page", not "Routing". A reader who only reads the titles should get the argument.
 - **A point of view.** Say what you would pick and why, and what you are unsure about. "I'd port the admin to Inertia first, because…" beats a neutral table.
 - **One surprise per deck.** A fact the reader did not expect: a leftover debug box in production code, a number that is smaller than it should be, a feature the docs mention in passing.

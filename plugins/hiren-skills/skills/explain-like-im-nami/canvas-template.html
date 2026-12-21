@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Canvas</title>
+<style>
+:root { --bg:#F7F4EE; --ink:#16202A; --soft:#51606E; --card:#FFFFFF; --accent:#D9480F; --accent2:#0F766E; --line:#C9BFAE; --shadow:rgba(22,32,42,.14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10151B; --ink:#F3EFE7; --soft:#A9B4BF; --card:#1B242E; --accent:#FF8A5B; --accent2:#2DD4BF; --line:#3A4654; --shadow:rgba(0,0,0,.5); } }
+:root[data-theme="dark"] { --bg:#10151B; --ink:#F3EFE7; --soft:#A9B4BF; --card:#1B242E; --accent:#FF8A5B; --accent2:#2DD4BF; --line:#3A4654; --shadow:rgba(0,0,0,.5); }
+* { box-sizing:border-box; margin:0; }
+html, body { height:100%; }
+body { background:var(--bg); color:var(--ink); font:18px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow:hidden; }
+.viewport { position:fixed; inset:0; overflow:hidden; }
+.world { position:absolute; left:0; top:0; transform-origin:0 0; transition:transform 900ms cubic-bezier(.6,0,.2,1); will-change:transform; }
+.path { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+.path path { fill:none; stroke:var(--line); stroke-width:6; stroke-dasharray:2 18; stroke-linecap:round; }
+.stop { position:absolute; width:900px; padding:44px 48px; border-radius:32px; background:var(--card); box-shadow:0 24px 70px var(--shadow); transform-origin:0 0; opacity:.3; transition:opacity 600ms; cursor:pointer; }
+.stop.here, .overview .stop { opacity:1; }
+.stop .eyebrow { font-size:16px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.stop h2 { font-size:46px; line-height:1.1; letter-spacing:-.02em; margin-bottom:14px; }
+.stop p { font-size:24px; color:var(--soft); }
+.stop p + p { margin-top:10px; }
+.hud { position:fixed; left:0; right:0; bottom:16px; display:flex; gap:10px; justify-content:center; align-items:center; }
+.hud button { font:inherit; font-size:15px; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 16px; cursor:pointer; }
+.hud .count { font-size:15px; color:var(--soft); min-width:64px; text-align:center; }
+@media (prefers-reduced-motion: reduce) { .world, .stop { transition:none; } }
+.stacked { overflow:auto; }
+.stacked .viewport { position:static; }
+.stacked .world { position:static; transform:none !important; padding:16px; }
+.stacked .stop { position:static; width:auto; margin:0 0 16px; transform:none !important; opacity:1; padding:24px; }
+.stacked .stop h2 { font-size:30px; }
+.stacked .stop p { font-size:18px; }
+.stacked .path, .stacked .hud { display:none; }
+</style>
+</head>
+<body>
+<div class="viewport">
+<main class="world" id="world">
+<svg class="path" aria-hidden="true"><path id="route"></path></svg>
+
+<section class="stop" data-x="0" data-y="0" data-scale="1.6">
+<p class="eyebrow">Start</p>
+<h2>The title of the story</h2>
+<p>One sentence on what it does for a person. Right arrow or a click moves on. The O key shows the whole map.</p>
+</section>
+
+<section class="stop" data-x="1900" data-y="200" data-scale="1">
+<p class="eyebrow">Real life first</p>
+<h2>What happens between people</h2>
+<p>Three to five steps, before anything technical.</p>
+</section>
+
+<section class="stop" data-x="3100" data-y="900" data-scale="1">
+<p class="eyebrow">The trouble</p>
+<h2>What is wrong or missing</h2>
+<p>With a real number.</p>
+</section>
+
+<section class="stop" data-x="3500" data-y="1750" data-scale="0.45">
+<p class="eyebrow">A closer look</p>
+<h2>A detail, drawn small</h2>
+<p>A small scale makes the view zoom in, which reads as looking closer.</p>
+</section>
+
+<section class="stop" data-x="1700" data-y="1900" data-scale="1.2">
+<p class="eyebrow">Your turn</p>
+<h2>A question back to the reader</h2>
+<p>End on what is theirs to decide.</p>
+</section>
+
+</main>
+</div>
+<nav class="hud" aria-label="Story navigation">
+<button type="button" id="prev">Back</button>
+<span class="count" id="count"></span>
+<button type="button" id="next">Next</button>
+<button type="button" id="map">Whole map</button>
+</nav>
+<script>
+(() => {
+  const world = document.getElementById('world');
+  const stops = [...world.querySelectorAll('.stop')];
+  const route = document.getElementById('route');
+  const count = document.getElementById('count');
+  let here = Math.min(stops.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  let overview = false;
+
+  stops.forEach((stop) => {
+    stop.style.left = stop.dataset.x + 'px';
+    stop.style.top = stop.dataset.y + 'px';
+    stop.style.transform = 'scale(' + (Number(stop.dataset.scale) || 1) + ')';
+  });
+
+  const box = (stop) => {
+    const k = Number(stop.dataset.scale) || 1;
+    return { x: Number(stop.dataset.x), y: Number(stop.dataset.y), w: stop.offsetWidth * k, h: stop.offsetHeight * k };
+  };
+
+  const everything = () => {
+    const all = stops.map(box);
+    const x = Math.min(...all.map((b) => b.x)), y = Math.min(...all.map((b) => b.y));
+    return { x, y, w: Math.max(...all.map((b) => b.x + b.w)) - x, h: Math.max(...all.map((b) => b.y + b.h)) - y };
+  };
+
+  const look = (b, room) => {
+    const zoom = Math.min(innerWidth / (b.w * room), innerHeight / (b.h * room));
+    const tx = innerWidth / 2 - (b.x + b.w / 2) * zoom, ty = innerHeight / 2 - (b.y + b.h / 2) * zoom;
+    world.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + zoom + ')';
+  };
+
+  const drawRoute = () => {
+    route.setAttribute('d', stops.map(box).map((b, n) => (n ? 'L' : 'M') + (b.x + b.w / 2) + ' ' + (b.y + b.h / 2)).join(' '));
+  };
+
+  const show = () => {
+    const stacked = innerWidth < 720;
+    document.body.classList.toggle('stacked', stacked);
+    document.body.classList.toggle('overview', overview);
+    stops.forEach((stop, n) => stop.classList.toggle('here', n === here));
+    count.textContent = (here + 1) + ' of ' + stops.length;
+    if (stacked) return;
+    drawRoute();
+    look(overview ? everything() : box(stops[here]), overview ? 1.1 : 1.3);
+    history.replaceState(null, '', '#' + (here + 1));
+  };
+
+  const go = (n) => { here = Math.min(stops.length - 1, Math.max(0, n)); overview = false; show(); };
+
+  document.getElementById('prev').addEventListener('click', () => go(here - 1));
+  document.getElementById('next').addEventListener('click', () => go(here + 1));
+  document.getElementById('map').addEventListener('click', () => { overview = !overview; show(); });
+  stops.forEach((stop, n) => stop.addEventListener('click', () => go(overview || n !== here ? n : here + 1)));
+  addEventListener('keydown', (event) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); go(here + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); go(here - 1); }
+    else if (event.key === 'Home') go(0);
+    else if (event.key === 'End') go(stops.length - 1);
+    else if (event.key === 'o' || event.key === 'O' || event.key === 'Escape') { overview = !overview; show(); }
+  });
+  let startX = null;
+  addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (event) => {
+    if (startX === null) return;
+    const moved = event.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 50) go(here + (moved < 0 ? 1 : -1));
+    startX = null;
+  });
+  addEventListener('resize', show);
+  show();
+})();
+</script>
+</body>
+</html>

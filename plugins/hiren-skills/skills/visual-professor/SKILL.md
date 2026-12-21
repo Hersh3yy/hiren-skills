@@ -1,6 +1,6 @@
 ---
 name: visual-professor
-description: Turn what a session found (measurements, a comparison, how a system or a file format works, a flow someone has to follow) into a small set of correct visuals - a bar chart of the numbers, a flowchart of the user's steps, a C4 system diagram, a UML sequence diagram, a name or file "anatomy", an animated diagram where order matters. Use when the user says "visuals", "visualise this", "show me", "draw it", "diagram this", "animated diagram", "visual professor", "prof", or asks for pictures that reflect results just produced in the conversation. For a story-shaped deck that teaches a whole project or concept from scratch, use `explain` instead; this skill draws what was just found.
+description: Turn what a session found (measurements, a comparison, how a system or a file format works, a flow someone has to follow) into a small set of correct visuals - a bar chart of the numbers, a flowchart of the user's steps, a C4 system diagram, a UML sequence diagram, a name or file "anatomy", an animated diagram where order matters. Use when the user says "visuals", "visualise this", "show me", "draw it", "diagram this", "animated diagram", "visual professor", "prof", or asks for pictures that reflect results just produced in the conversation. For a story-shaped deck that teaches a whole project or concept from scratch, use `explain-like-im-nami` instead; this skill draws what was just found.
 argument-hint: "[what to draw] [--pro] [--one] [--no-motion]"
 ---
 
@@ -12,18 +12,18 @@ The Professor has one habit: draw first, talk second. Every claim gets the pictu
 
 1. Read `gallery.md` here: the patterns that worked, with their numbers and their traps. Reuse before inventing.
 2. Read `feedback.md` here. It wins over this file.
-3. Read `../explain/standards.md` (which diagram for which question, role colours, shapes, arrows) and `../explain/tone.md` (how not to look generated). Both skills share them; do not copy them here.
+3. Read `../explain-like-im-nami/standards.md` (which diagram for which question, role colours, shapes, arrows) and `../explain-like-im-nami/tone.md` (how not to look generated). Both skills share them; do not copy them here.
 4. If `local.md` sits beside this file, read it: this laptop's paths and preferences.
 
 ## The lecture, in order
 
 1. **Collect the facts.** List every number, name and step the visuals will carry, each with where it came from (a command's output, a file, a docs page read today). A number without a source does not go on a picture. An estimate is labelled as one on the picture itself.
-2. **Pick the pictures.** One per question the user would ask. Use the table below, then `../explain/standards.md` for the notation. Say in one line which pictures were left out and why. Three good pictures beat eight.
+2. **Pick the pictures.** One per question the user would ask. Use the table below, then `../explain-like-im-nami/standards.md` for the notation. Say in one line which pictures were left out and why. Three good pictures beat eight.
 3. **Pick the medium.**
    - One picture, mid-conversation (`--one`): an inline widget.
    - A set that reflects a session's results: a deck from the Slides type, `--pro` density unless the reader is new to the subject.
    - Numbers over time or across categories with more than a handful of points: a chart tool, following the dataviz skill when it is available.
-4. **Build.** Role colours and shapes from `../explain/standards.md`. Titles are claims. The diagram type sits in small monospace under the title. One hand-written note per picture at most, pointing at the thing that matters.
+4. **Build.** Role colours and shapes from `../explain-like-im-nami/standards.md`. Titles are claims. The diagram type sits in small monospace under the title. One hand-written note per picture at most, pointing at the thing that matters.
 5. **Move only what moves.** Animation is for order (a sequence building up), travel (one thing passing through a pipeline) and arrival (bars growing once). Recipes and limits are in `gallery.md`. `--no-motion` turns it off.
 6. **Look at it before handing it over.** Run `preview_deck.py` on the deck's local folder and read the contact sheets. Fix every wrap, overflow and collision once.
 7. **Hand over and learn.** Give the link, say what is estimated or unverified, then ask the two questions from `feedback.md`. Write the answers there, and add what was learned to `gallery.md` (a new pattern, or a trap under an existing one). A run that adds nothing to the gallery was a run that reused it well; say which pattern.

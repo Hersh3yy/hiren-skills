@@ -57,8 +57,8 @@ For a dark background, lighten each one so it keeps 4.5:1 contrast against the b
 |---|---|---|
 | Reader | Smart beginner (Nami, 12) | Working developer |
 | Words | Plain word first, real term second | Real terms only |
-| Analogies | One per idea, with where it stops being true | None |
-| Slides | 10 to 14 | 6 to 9 |
+| Analogies | None by default; one only when a plain description fails, with where it stops being true | None |
+| Slides | 10 to 14, or the limit the person sets | 6 to 9 |
 | Density | One idea, big text | Code and diagram on one slide, tables allowed |
 | Diagrams | Simplified notation, fewer elements, the type named in small text | Full notation: protocols on arrows, PK/FK, guards |
 | Questions | Every few slides, in the speaker notes | One check question near the end, on the slide |

@@ -1,6 +1,6 @@
 ---
 name: explain-like-im-nami
-description: Explain a technical project, system, ticket or idea as a story-shaped, visual presentation or a single picture, with diagrams that follow real standards (C4, UML sequence and state, crow's-foot ERD). Two levels - the default is plain words for a smart reader who does not know the jargon (a curious 12-year-old, a non-technical colleague, the builder on a tired day); `--pro` is compact and dense for working developers, with real terms, real code and no analogies; `--both` makes the two. Use this whenever someone says "explain", "explain like I'm Nami", "for Nami", "make it simple", "pro version", "for devs", "compact", "explain it to a kid / my niece / someone non-technical", "I don't get the jargon", asks for a fun, visual or animated deck about a project, a roadmap, a data model, a workflow, how an AI model is used or one ticket, asks for a "prezi-like" or zooming presentation, or needs a deck for people outside the team such as a brainstorm or a kickoff, even if nobody mentions Nami.
+description: Explain a technical project, system, ticket or idea in plain, story-shaped words, with diagrams that follow real standards (C4, UML sequence and state, crow's-foot ERD). By default the answer stays in chat: short prose and one or two inline diagrams. `--prezi` (or "presentation", "deck", "slides", "canvas") makes the expanded version, a full story deck or a zooming canvas. Two levels - the default is plain words for a smart reader who does not know the jargon; `--pro` is compact and dense for working developers, with real terms, real code and no analogies; `--both` gives the two. Use this whenever someone says "explain", "explain like I'm Nami", "for Nami", "make it simple", "pro version", "for devs", "compact", "explain it to a kid", "I don't get the jargon", asks for a fun, visual or animated deck, a "prezi-like" or zooming presentation, or a deck for people outside the team such as a brainstorm or a kickoff, even if nobody mentions Nami.
 ---
 
 # Explain like I'm Nami
@@ -15,6 +15,7 @@ Treat the reader as clever. Simplify the words, never the truth.
 2. Read `tone.md` (how not to sound generated) and `standards.md` (which diagram for which question, role colours, shapes, arrows).
 3. If `local.md` sits beside this file, read it: the user's own company words, examples and work feedback. It is not part of the shared skill.
 4. Read the arguments. `--pro` gives the pro level, `--both` gives one deck per level, nothing gives the default. "For devs", "for pros", "compact", "concise" mean `--pro`. "For Nami", "simple" mean the default.
+5. Pick the size. `--prezi`, "presentation", "deck", "slides", "canvas" or "prezi" mean the expanded version, a presentation. Without one of them, answer in chat. See "Pick the format".
 
 ## Two levels
 
@@ -29,7 +30,9 @@ The facts, the code and the diagrams are the same at both levels. Only the words
   - One check question near the end, on the slide. End on the decision or the gotchas, not on a summary.
   - Motion only where order matters.
   - The story still holds: open on what the reader wants to do, bring the trouble in early, and write every title as a claim.
-- **`--both`**: build the pro deck first, because it forces the facts to be exact, then widen it into the default deck. Two artifacts: "<Title>" and "<Title> (pro)".
+- **`--both`**: write the pro version first, because it forces the facts to be exact, then widen it into the default one. In chat: two sections, pro first. As a presentation: two artifacts, "<Title>" and "<Title> (pro)".
+
+The slide counts and slide rules in this file apply to the presentation. In chat, keep the story and the diagram rules and drop the rest.
 
 ## Start with the reader
 
@@ -101,18 +104,23 @@ When the subject itself is a metaphor, such as a game layer or a brand world, th
 
 ## Pick the format
 
-First decide by size, unless the request names a format:
+Chat is the default. Make a presentation only when the request asks for one: `--prezi`, "presentation", "deck", "slides", "canvas", "prezi", or a deck for other people (a kickoff, a brainstorm).
 
-- A bug, one ticket finding or one small concept: explain it in chat. Plain prose in the reader's own mental model (start from how they already describe it), plus at most one small inline diagram. No deck. A deck for a bug reads as overkill and hides the one-line answer.
-- A whole project, a roadmap, a flow with many parts, or a deck for other people: a presentation, as below.
+**Chat (default).** The same story, short, in the reply itself:
 
-When the request explicitly asks for slides, a deck, a canvas or chat, do that instead.
+- Open with the tension in one sentence. For a ticket, say what it does as a one-line user story first.
+- Real life before anything technical, in three to five steps.
+- The trouble, then the mechanism only as far as the trouble needs.
+- One or two diagrams that follow `standards.md`: inline SVG with the visualize tool where it exists, else Mermaid, else ASCII. A bug or one small concept gets at most one.
+- End on what the reader can now do, and one question back.
+- No slides, no speaker notes, no artifact. When the subject is clearly too big for chat, answer it anyway in short form and offer `--prezi` in one line.
 
-- Slides, the default for presentations. A deck that can be paged through, presented and downloaded as PowerPoint or PDF. Build it with the Slides artifact type: call the artifacts `guide` with `intent: "slides"`, then `create_from_type` with the slug it names; `slides-build.md` has what to watch for. Diagrams in a deck are inline SVG drawn by hand to `standards.md`; read the `guide` topic `diagrams` before the first one in a session.
-- Canvas, the Prezi-like one. One large HTML page with the story laid out in space; the view glides and zooms from stop to stop. Choose it when it is asked for ("prezi", "zooming", "one big map") or when the story is spatial, like a journey or a map of a system, and nobody needs a PowerPoint file. It cannot be downloaded as slides, so say that when you offer it. `canvas-format.md` and `canvas-template.html`.
-- One picture in chat, for a single idea: a diagram or a small inline drawing, with prose around it.
+**`--prezi`, the expanded version.** A presentation, as the rest of this file describes:
 
-When a presentation is the right size and the format is still in doubt, make slides.
+- Slides, the default presentation. A deck that can be paged through, presented and downloaded as PowerPoint or PDF. Build it with the Slides artifact type: call the artifacts `guide` with `intent: "slides"`, then `create_from_type` with the slug it names; `slides-build.md` has what to watch for. Diagrams in a deck are inline SVG drawn by hand to `standards.md`; read the `guide` topic `diagrams` before the first one in a session.
+- Canvas, the zooming one. One large HTML page with the story laid out in space; the view glides and zooms from stop to stop. Choose it when it is asked for ("canvas", "zooming", "one big map") or when the story is spatial, like a journey or a map of a system, and nobody needs a PowerPoint file. It cannot be downloaded as slides, so say that when you offer it. `canvas-format.md` and `canvas-template.html`.
+
+When the format of a presentation is in doubt, make slides.
 
 ## The look
 
@@ -124,6 +132,9 @@ Gather the real facts first: the project's own documents (PROJECT.md, PLAN.md, a
 
 ## Before you hand it over
 
+In chat, run the `tone.md` check and say what you assumed. For a presentation, all of these:
+
+
 - Read the titles alone. Do they tell the story?
 - Count the analogies. Zero or one.
 - Check every number against where it came from.
@@ -132,6 +143,8 @@ Gather the real facts first: the project's own documents (PROJECT.md, PLAN.md, a
 - Say in a line or two what you assumed and what you could not verify.
 
 ## After you publish
+
+This is for presentations. After a chat answer, ask nothing; when Hiren reacts to it anyway, log his words the same way.
 
 Ask Hiren two short questions, in this order, and wait:
 

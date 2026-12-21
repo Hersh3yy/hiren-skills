@@ -81,3 +81,9 @@ Hiren's review, confirmed by a trainee who read the deck and asked about the sam
 ### 2026-10-18: Feetness for Nami
 
 No feedback recorded (the log started later).
+
+### 2026-12-21: chat by default
+
+> "default is that it is in chat, if i say --prezi or presentation or whatever then i get a presentation (expanded)"
+
+Rule, now in `SKILL.md`: answer in chat with prose and one or two diagrams. Build a deck or canvas only on `--prezi`, "presentation", "deck", "slides" or "canvas".

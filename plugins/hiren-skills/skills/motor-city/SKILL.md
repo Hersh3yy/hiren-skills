@@ -80,8 +80,13 @@ Keep each block short. A small ticket gets a small brief.
 6. **Open questions, triaged.** Answered by the code or the ticket: state the answer. Minor: pick a default, mark it "default, confirm". Blocking: name who must answer and draft the question in the team's language.
 7. **Plan.** Numbered, riskiest step first, each step at most two lines, each ending in something you can check. No placeholders like "handle edge cases": name the case. Every AC is covered by a step, every step serves an AC. Name each test after the rule it proves. Absolute claims ("identical on both branches", "no errors") need the command that proves them, run now; else write "not checked".
 8. **Size.** Files touched, tests to add, commit count (usually one).
+9. **UML before and after.** Always, when the ticket changes behaviour: two UML sequence diagrams, same lifelines and same scenario in both, so the eye finds the one step that differs. "Before" is the code on the ticket's base; "after" is the plan, marked as proposed until it is built. Lifelines carry the real names (observer, listener, table, job), one plain subtitle each. Mark the faulty step in red in "before" and the step that replaces it in "after"; end each with one box that states the outcome for the end user. Draw "before" from the proven cause: when production data can settle which path ran, give the query first and draw after the rows are in. If the cause is still a guess, write "hypothesis" in the line above the drawing. A class diagram replaces the pair only when the change is in what is stored, not in who calls whom. Inline SVG via the visualize tool in the desktop app, one drawing per call with a line of prose between; else Mermaid.
 
-Diagrams when 3+ hops cross modules: a UML sequence or class diagram (see the `explain` skill's `standards.md`). For a deep explainer or a beginner-level deck, offer `/explain` (or `/explain --pro`) in one line instead of doing it here.
+**Extra for a support or service-desk bug:** say which system owns each term (an id may come from the accounting system, not from the app), and give two queries: one that proves the reported case is solved, one that counts other affected records.
+
+**Extra for a CMS text fix:** ask for the current text of that environment first (local, staging and production differ) and hand over only the changed sentences.
+
+Other diagrams when 3+ hops cross modules: a UML sequence or class diagram (see the `explain-like-im-nami` skill's `standards.md`). For a deep explainer or a beginner-level deck, offer `/explain-like-im-nami` (or `/explain-like-im-nami --pro`) in one line instead of doing it here.
 
 Then stop at the gate: "Build it?"
 
@@ -89,7 +94,7 @@ Then stop at the gate: "Build it?"
 
 Test the behaviour the ticket asks for, nothing more.
 
-- One test per rule in the acceptance criteria, named after the rule.
+- One test per acceptance criterion, not one per scenario. Put the scenarios of one AC in one test, in sequence (create, then edit, then the edge): one test that walks several scenarios beats five small tests. Name it after the rule (`it_numbers_tranches_per_account_by_deposit_date_and_creation_order`).
 - Cover the edge that would hurt: a tie, a null, the other branch that must stay unchanged. Pick the 3-5 likeliest breaking inputs and give each an expected result.
 - Write the test first when behaviour changes. Watch it fail for the right reason.
 - Reuse the module's existing test style and helpers.
@@ -103,6 +108,7 @@ Test the behaviour the ticket asks for, nothing more.
 - Smallest change that meets the ACs. Follow the module's patterns; deviations need a reason and the user's okay.
 - No explanatory comments, no ticket ids in code or tests.
 - Static analysis on the touched files: compare the error count before and after; no new errors on new lines.
+- After a merge with conflicts solved by hand: compare each conflicted file with the version on the feature branch, so nothing dropped out, and run the module's tests before handing over the push command.
 - One real look when the change is visible (a screen, a generated file, a mail), if cheap. If not, say what was not verified.
 
 ### 5. Commit, push, PR
@@ -113,6 +119,7 @@ Test the behaviour the ticket asks for, nothing more.
 - Hand the push command in its own `bash` block.
 - PR base: the repo's rule (`local.md` or `CLAUDE.md`); else the branch you started from.
 - **PR description: size it to the ticket.** "This PR" plus one bullet per real change, usually 2 for a small ticket, never more than 4. Name what changed for the user, not the file list. Add a "Not verified:" bullet only when something was not checked.
+- **Screenshots before and after** whenever the change is visible (a screen, a modal, a rendered mail or PDF). Take "before" on the base branch code and "after" on the ticket branch, same record, same viewport, in the built-in browser. Save them in the session folder and add a `Before / After` section under the bullets. If a login blocks the browser, ask the user to sign in in the pane; never type a password.
 - Close with: what is done, what is open (per open question: who), and the next command.
 
 ## Hand-offs
@@ -121,7 +128,7 @@ motor-city calls other skills at the right moment; it does not copy them. Offer 
 
 | Moment | Skill |
 |---|---|
-| The user is lost in the domain or the jargon, or must explain it to someone | `/explain` (plain) or `/explain --pro` |
+| The user is lost in the domain or the jargon, or must explain it to someone | `/explain-like-im-nami` (plain) or `/explain-like-im-nami --pro` |
 | The ticket is vague or written by someone else | a ticket-refinement skill, if installed |
 | Before the PR: self-review | the repo's review skill, or `/code-review` |
 
@@ -131,3 +138,7 @@ motor-city calls other skills at the right moment; it does not copy them. Offer 
 - 2026-11-14 helper audit: a symbol tool had loaded in every session for months but was almost never used for a real code question. Hence the explicit "Helpers" section, ordered by phase.
 - 2026-11-14 blind eval on a payment bug: the new version found more (a caller trace exposed a silent give-up after 25 attempts) but lost on accuracy: it checked a hotfix bug on the wrong base branch, made absolute claims it had not run, left tests unnamed and swore when it did not need to. Hence: confirm on the ticket's base, absolute claims need proof, tests named in the plan.
 - 2026-12-07 made company-agnostic and able to recognize a ticket by itself (key, link, paste, plan step or plain request). Company rules moved to a local, untracked `local.md`.
+- 2026-11-19 a ticket that added a repayments tab: the user asked for one test per AC that walks several scenarios instead of many small tests, and for before/after screenshots in every PR description where the change is visible. Both added above.
+- 2026-12-04 a bug where a date mail went out twice: after the brief the user asked for UML diagrams of before and after, then asked to make it a rule: brief block 9. Own lesson from the same run: the first "before" drawing showed a queue race, a hypothesis. The production rows showed the other path (the date was corrected, so a second mail by design). Hence "draw before from the proven cause".
+- 2026-12-16 archive round: added the support-bug and CMS-text extras and the check after a merge with hand-solved conflicts.
+- 2026-12-21 merged back with the work-laptop copy, which had grown separately since 2026-12-07 (entries 2026-11-19 to 2026-12-16 above). Company profile stays in the untracked `local.md`.

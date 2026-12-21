@@ -1,6 +1,6 @@
 #!/bin/sh
 # Link every skill in this repo into ~/.claude/skills, so edits here are live
-# and the names stay short (/explain, not /hiren-skills:explain).
+# and the names stay short (/motor-city, not /hiren-skills:motor-city).
 # Run once per laptop after cloning. Safe to run again.
 set -e
 repo="$(cd "$(dirname "$0")" && pwd)"

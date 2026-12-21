@@ -118,7 +118,7 @@ Test the behaviour the ticket asks for, nothing more.
   - **Affected parts and risks:** at most 4 lines. Which modules, screens, jobs, mails or files this reaches beyond the ACs, and the one thing most likely to break.
 - Hand the push command in its own `bash` block.
 - PR base: the repo's rule (`local.md` or `CLAUDE.md`); else the branch you started from.
-- **PR description: size it to the ticket.** "This PR" plus one bullet per real change, usually 2 for a small ticket, never more than 4. Name what changed for the user, not the file list. Add a "Not verified:" bullet only when something was not checked.
+- **PR description: size it to the ticket.** First line: the ticket link (plus any ticket folded into it). Then "This PR" plus one bullet per real change, usually 2 for a small ticket, never more than 4. Name what changed for the user, not the file list. Add a "Not verified:" bullet only when something was not checked.
 - **Screenshots before and after** whenever the change is visible (a screen, a modal, a rendered mail or PDF). Take "before" on the base branch code and "after" on the ticket branch, same record, same viewport, in the built-in browser. Save them in the session folder and add a `Before / After` section under the bullets. If a login blocks the browser, ask the user to sign in in the pane; never type a password.
 - Close with: what is done, what is open (per open question: who), and the next command.
 
@@ -142,3 +142,4 @@ motor-city calls other skills at the right moment; it does not copy them. Offer 
 - 2026-12-04 a bug where a date mail went out twice: after the brief the user asked for UML diagrams of before and after, then asked to make it a rule: brief block 9. Own lesson from the same run: the first "before" drawing showed a queue race, a hypothesis. The production rows showed the other path (the date was corrected, so a second mail by design). Hence "draw before from the proven cause".
 - 2026-12-16 archive round: added the support-bug and CMS-text extras and the check after a merge with hand-solved conflicts.
 - 2026-12-21 merged back with the work-laptop copy, which had grown separately since 2026-12-07 (entries 2026-11-19 to 2026-12-16 above). Company profile stays in the untracked `local.md`.
+- 2026-12-21: two PR texts went out without the ticket link on top; the user said this happens every time. The ticket link is now the first line of every PR description.

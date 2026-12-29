@@ -21,7 +21,13 @@ done
 for map in "$ROOT"/*/PROJECT.md; do
   dir="$(dirname "$map")"; name="$(basename "$dir")"
   grep -q "clickup_list:" "$map" || { printf "%-28s no ClickUp list, skipped\n" "$name"; continue; }
-  out="$(cd "$dir" && node "$SCRIPT_DIR/clickup-sync.mjs" ./PROJECT.md "${EXTRA[@]}" 2>&1)"
+  # A linked git worktree shares its list with the main checkout: syncing both writes the same tasks twice.
+  [ -f "$dir/.git" ] && { printf "%-28s linked worktree, skipped\n" "$name"; continue; }
+  # An old PROJECT.md would bring back tasks that were renamed or dropped since.
+  git -C "$dir" fetch -q 2>/dev/null
+  behind="$(git -C "$dir" rev-list --count 'HEAD..@{upstream}' 2>/dev/null || echo 0)"
+  [ "$behind" -gt 0 ] && { printf "%-28s %s commits behind, pull first, skipped\n" "$name" "$behind"; continue; }
+  out="$(cd "$dir" && node "$SCRIPT_DIR/clickup-sync.mjs" ./PROJECT.md ${EXTRA[@]+"${EXTRA[@]}"} 2>&1)"
   status=$?
   summary="$(echo "$out" | grep -E "roadmap items" | sed 's/^ *//' || true)"
   if [ $status -ne 0 ]; then printf "%-28s FAILED: %s\n" "$name" "$(echo "$out" | tail -1)"; continue; fi

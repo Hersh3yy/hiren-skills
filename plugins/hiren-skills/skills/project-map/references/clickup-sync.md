@@ -52,6 +52,10 @@ What a run does:
 - Run `--dry-run` first when a lot changed, to see what it would create.
 - Run it at the end of a session (after the map's diary entry) so ClickUp reflects the new
   roadmap, and at the start of a session with `--pull` to pull in anything ticked off in ClickUp.
+- The all-projects script skips linked git worktrees (they share the main checkout's list) and
+  checkouts that are behind their remote. Pull those first, then run it again.
+- Read the "created" count before you write. A finished item without a `cu:` id also becomes a new,
+  closed task. When only one or two tasks changed, comment on those tasks instead of a full sync.
 - One list per repo keeps statuses and tags clean. The script reads the list's own status names,
   so custom ClickUp statuses work as long as one is typed "done"/"closed".
 
